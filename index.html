@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nitin's 🔥 LIVE 30-Day Challenge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(-45deg, #0f0f23, #1a1a2e, #16213e, #2d1b69); 
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh; 
+            padding: 20px; 
+            color: white;
+            overflow-x: hidden;
+        }
+        @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .particle { position: absolute; width: 4px; height: 4px; background: #ffd700; border-radius: 50%; animation: float 6s infinite linear; }
+        @keyframes float { 0% { transform: translateY(100vh) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-100px) rotate(360deg); opacity: 0; } }
+
+        .header { 
+            text-align: center; 
+            margin-bottom: 40px; 
+            position: relative; 
+            z-index: 2;
+        }
+        .header h1 { 
+            font-family: 'Orbitron', monospace; 
+            font-size: 3.5em; 
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #fff, #ffd700); 
+            background-size: 300% 300%;
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            animation: glow 2s ease-in-out infinite alternate;
+            text-shadow: 0 0 30px rgba(255,215,0,0.8);
+        }
+        @keyframes glow { 0% { filter: drop-shadow(0 0 10px #ffd700); } 100% { filter: drop-shadow(0 0 30px #ffd700); } }
+        .header p { font-size: 1.4em; opacity: 0.9; margin-top: 10px; font-weight: 300; }
+
+        .dashboard { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); 
+            gap: 30px; 
+            position: relative; 
+            z-index: 2;
+        }
+        
+        .card { 
+            background: rgba(255,255,255,0.15); 
+            backdrop-filter: blur(25px); 
+            border-radius: 30px; 
+            padding: 35px; 
+            text-align: center; 
+            border: 2px solid rgba(255,215,0,0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+        .card::before {
+            content: ''; 
+            position: absolute; 
+            top: -50%; 
+            left: -50%; 
+            width: 200%; 
+            height: 200%; 
+            background: linear-gradient(45deg, transparent, rgba(255,215,0,0.1), transparent); 
+            transform: rotate(45deg); 
+            transition: all 0.6s; 
+            opacity: 0;
+        }
+        .card:hover::before { opacity: 1; transform: rotate(45deg) translateX(25%) translateY(25%); }
+        .card:hover { 
+            transform: translateY(-15px) scale(1.02); 
+            border-color: #ffd700; 
+            box-shadow: 0 30px 60px rgba(255,215,0,0.4);
+        }
+        
+        .card-icon { 
+            font-size: 4em; 
+            margin-bottom: 20px; 
+            filter: drop-shadow(0 0 20px currentColor);
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+        @keyframes iconFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        
+        .current-value { 
+            font-family: 'Orbitron', monospace;
+            font-size: 4em; 
+            font-weight: 900; 
+            margin: 25px 0; 
+            background: linear-gradient(45deg, #4ecdc4, #44a08d, #26de81); 
+            background-size: 300% 300%;
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            animation: valueGlow 2s ease-in-out infinite alternate;
+            text-shadow: 0 0 40px rgba(78,205,196,0.8);
+        }
+        @keyframes valueGlow { 0% { filter: drop-shadow(0 0 20px rgba(78,205,196,0.5)); } 100% { filter: drop-shadow(0 0 40px rgba(78,205,196,1)); } }
+        
+        .target { font-size: 1.2em; color: #ffd700; margin-bottom: 25px; font-weight: 600; }
+        
+        .progress-container { margin: 30px 0; }
+        .progress-bar { 
+            width: 100%; 
+            height: 16px; 
+            background: rgba(255,255,255,0.25); 
+            border-radius: 25px; 
+            overflow: hidden; 
+            position: relative;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .progress-fill { 
+            height: 100%; 
+            background: linear-gradient(90deg, #ffd700, #ff6b6b, #4ecdc4, #667eea); 
+            background-size: 300% 100%;
+            border-radius: 25px; 
+            transition: all 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+            position: relative;
+            animation: progressFlow 3s linear infinite;
+        }
+        @keyframes progressFlow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+        .progress-fill::after { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            bottom: 0; 
+            right: 0; 
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent); 
+            animation: shimmer 1.5s infinite; 
+        }
+        
+        /* Input Styles */
+        .input-group { display: flex; gap: 15px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 25px 0; }
+        input { 
+            padding: 18px 25px; 
+            border: 2px solid rgba(255,215,0,0.5); 
+            border-radius: 30px; 
+            font-size: 1.3em; 
+            width: 140px; 
+            text-align: center; 
+            background: rgba(255,255,255,0.95); 
+            color: #333; 
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        input:focus { outline: none; border-color: #ffd700; box-shadow: 0 0 25px rgba(255,215,0,0.5); transform: scale(1.05); }
+        
+        .update-btn { 
+            padding: 18px 30px; 
+            background: linear-gradient(45deg, #ffd700, #ffed4e); 
+            color: #333; 
+            border: none; 
+            border-radius: 30px; 
+            font-size: 1.2em; 
+            font-weight: 700; 
+            cursor: pointer; 
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .update-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 15px 40px rgba(255,215,0,0.6); }
+        .update-btn:active { transform: translateY(-1px) scale(1.02); }
+        
+        /* Milestones */
+        .milestones { margin-top: 25px; }
+        .milestone { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 12px 15px; 
+            margin: 8px 0; 
+            background: rgba(255,255,255,0.1); 
+            border-radius: 20px; 
+            font-size: 1em; 
+            backdrop-filter: blur(10px);
+            transition: all 0.4s;
+        }
+        .milestone:hover { transform: scale(1.02); }
+        .milestone span { 
+            font-weight: 700; 
+            padding: 8px 20px; 
+            border-radius: 20px; 
+            transition: all 0.4s;
+        }
+        .pending { background: rgba(255,255,255,0.2); color: #fff; }
+        .achieved { 
+            background: linear-gradient(45deg, #ffd700, #ffed4e); 
+            color: #333; 
+            animation: celebrate 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+            box-shadow: 0 0 25px rgba(255,215,0,0.8);
+            transform: scale(1.1);
+        }
+        
+        /* JOIN FORM */
+        .join-section { 
+            max-width: 500px; 
+            margin: 60px auto 20px; 
+            background: rgba(255,255,255,0.15); 
+            backdrop-filter: blur(25px); 
+            border-radius: 30px; 
+            padding: 40px; 
+            border: 2px solid rgba(255,215,0,0.4);
+            position: relative; 
+            z-index: 2;
+        }
+        .join-title { 
+            text-align: center; 
+            font-size: 2.2em; 
+            background: linear-gradient(45deg, #ff6b6b, #ffd700); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            margin-bottom: 25px; 
+            font-family: 'Orbitron', monospace;
+        }
+        .join-form { display: flex; flex-direction: column; gap: 20px; }
+        .form-group { position: relative; }
+        .form-group input, .form-group button { 
+            width: 100%; 
+            padding: 20px; 
+            border: none; 
+            border-radius: 25px; 
+            font-size: 1.1em; 
+            font-family: inherit;
+        }
+        .form-group input { 
+            background: rgba(255,255,255,0.9); 
+            color: #333; 
+            margin-bottom: 15px; 
+        }
+        .join-btn { 
+            background: linear-gradient(45deg, #ff6b6b, #ffd700); 
+            color: white; 
+            font-weight: 700; 
+            cursor: pointer; 
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+        }
+        .join-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(255,107,107,0.6); }
+        .success-msg { 
+            background: linear-gradient(45deg, #4ecdc4, #44a08d); 
+            color: white; 
+            padding: 20px; 
+            border-radius: 20px; 
+            text-align: center; 
+            font-weight: 700; 
+            animation: successPop 0.6s ease-out; 
+            display: none;
+        }
+        @keyframes successPop { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        
+        @media (max-width: 768px) { 
+            .dashboard { grid-template-columns: 1fr; gap: 20px; }
+            .current-value { font-size: 2.8em; }
+            .header h1 { font-size: 2.5em; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="header">
+        <h1>🚀 Nitin's LIVE Challenge</h1>
+        <p>62kg → 75kg | ₹5K → ₹50K | 30 Days 🔥</p>
+    </div>
+    
+    <div class="dashboard">
+        <!-- STOCKS CARD -->
+        <div class="card">
+            <div class="card-icon">📈</div>
+            <h2>Stock Profits</h2>
+            <div class="current-value" id="stockValue">₹5,000</div>
+            <div class="target">🎯 ₹50,000 Goal</div>
+            
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="stockProgress"></div>
+                </div>
+                <div style="margin-top: 10px; font-size: 1em;">Progress: <span id="stockPercent">10%</span></div>
+            </div>
+            
+            <div class="input-group">
+                <input type="number" id="stockInput" placeholder="Enter profit ₹">
+                <button class="update-btn" onclick="updateStock()">UPDATE</button>
+            </div>
+            
+            <div class="milestones">
+                <div class="milestone">
+                    <span>🥉 ₹10K</span>
+                    <span id="stock10k" class="pending">Pending</span>
+                </div>
+                <div class="milestone">
+                    <span>🥈 ₹25K</span>
+                    <span id="stock25k" class="pending">Pending</span>
+                </div>
+                <div class="milestone">
+                    <span>🥇 ₹50K</span>
+                    <span id="stock50k" class="pending">Pending</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- WEIGHT CARD -->
+        <div class="card">
+            <div class="card-icon">💪</div>
+            <h2>Weight Gain</h2>
+            <div class="current-value" id="weightValue">62.0 kg</div>
+            <div class="target">🎯 75 kg Goal</div>
+            
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="weightProgress"></div>
+                </div>
+                <div style="margin-top: 10px; font-size: 1em;">Progress: <span id="weightPercent">0%</span></div>
+            </div>
+            
+            <div class="input-group">
+                <input type="number" id="weightInput" placeholder="Enter weight kg" step="0.1">
+                <button class="update-btn" onclick="updateWeight()">UPDATE</button>
+            </div>
+            
+            <div class="milestones">
+                <div class="milestone">
+                    <span>🥉 65kg</span>
+                    <span id="weight65" class="pending">Pending</span>
+                </div>
+                <div class="milestone">
+                    <span>🥈 70kg</span>
+                    <span id="weight70" class="pending">Pending</span>
+                </div>
+                <div class="milestone">
+                    <span>🥇 75kg</span>
+                    <span id="weight75" class="pending">Pending</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SELF DEV CARD -->
+        <div class="card">
+            <div class="card-icon">🧠</div>
+            <h2>Self Development</h2>
+            <div class="current-value" id="dayValue">Day 1</div>
+            <div class="target">🎯 Day 30 Goal</div>
+            
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="dayProgress"></div>
+                </div>
+                <div style="margin-top: 10px; font-size: 1em;">Progress: <span id="dayPercent">3%</span></div>
+            </div>
+            
+            <div class="input-group">
+                <input type="number" id="dayInput" placeholder="Enter day #">
+                <button class="update-btn" onclick="updateDay()">UPDATE</button>
+            </div>
+            
+            <div class="milestones">
+                <div class="milestone">
+                    <span>🥉 Week 1</span>
+                    <span id="week1" class="pending">Pending</span>
+                </div>
+                <div class="milestone">
+                    <span>🥈 Week 2</span>
+                    <span id="week2" class="pending">Pending</span>
+                </div>
+                <div class="milestone">
+                    <span>🥇 Week 4</span>
+                    <span id="week4" class="pending">Pending</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JOIN CHALLENGE FORM -->
+    <div class="join-section">
+        <h2 class="join-title">🤝 JOIN MY 30-DAY CHALLENGE!</h2>
+        <div id="successMsg" class="success-msg">✅ YOU'RE IN! Check DMs for challenge guide! 🔥</div>
+        <form class="join-form" id="joinForm">
+            <div class="form-group">
+                <input type="text" id="nameInput" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+                <input type="tel" id="phoneInput" placeholder="Phone/WhatsApp" required>
+            </div>
+            <div class="form-group">
+                <input type="email" id="emailInput" placeholder="Email (optional)">
+            </div>
+            <button type="submit" class="join-btn">🚀 JOIN CHALLENGE NOW!</button>
+        </form>
+        <p style="text-align: center; margin-top: 20px; opacity: 0.8; font-size: 0.95em;">
+            5000+ people joined already! Daily tips + motivation 💪
+        </p>
+    </div>
+
+    <script>
+        let stockAmount = 5000, weightAmount = 62.0, currentDay = 1;
+        
+        // Create floating particles
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            for(let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                particles.appendChild(particle);
+            }
+        }
+        
+        // Update functions (same logic, better animations)
+        function updateDisplay(type) {
+            if (type === 'stock' || !type) {
+                let progress = Math.min((stockAmount / 50000) * 100, 100);
+                document.getElementById('stockProgress').style.width = progress + '%';
+                document.getElementById('stockPercent').textContent = Math.round(progress) + '%';
+                document.getElementById('stockValue').textContent = '₹' + stockAmount.toLocaleString();
+                
+                ['stock10k', 'stock25k', 'stock50k'].forEach((id, index) => {
+                    const target = [10000, 25000, 50000][index];
+                    const el = document.getElementById(id);
+                    el.textContent = stockAmount >= target ? 'ACHIEVED!' : 'Pending';
+                    el.className = stockAmount >= target ? 'achieved' : 'pending';
+                });
+            }
+            
+            if (type === 'weight' || !type) {
+                let progress = Math.min(((weightAmount - 62) / 13) * 100, 100);
+                document.getElementById('weightProgress').style.width = progress + '%';
+                document.getElementById('weightPercent').textContent = Math.round(progress) + '%';
+                document.getElementById('weightValue').textContent = weightAmount.toFixed(1) + ' kg';
+                
+                ['weight65', 'weight70', 'weight75'].forEach((id, index) => {
+                    const target = [65, 70, 75][index];
+                    const el = document.getElementById(id);
+                    el.textContent = weightAmount >= target ? 'ACHIEVED!' : 'Pending';
+                    el.className = weightAmount >= target ? 'achieved' : 'pending';
+                });
+            }
+            
+            if (type === 'day' || !type) {
+                let progress = Math.min((currentDay / 30) * 100, 100);
+                document.getElementById('dayProgress').style.width = progress + '%';
+                document.getElementById('dayPercent').textContent = Math.round(progress) + '%';
+                document.getElementById('dayValue').textContent = 'Day ' + currentDay;
+                
+                ['week1', 'week2', 'week4'].forEach((id, index) => {
+                    const target = [7, 14, 28][index];
+                    const el = document.getElementById(id);
+                    el.textContent = currentDay >= target ? 'ACHIEVED!' : 'Pending';
+                    el.className = currentDay >= target ? 'achieved' : 'pending';
+                });
+            }
+        }
+
+        function updateStock() {
+            let input = parseInt(document.getElementById('stockInput').value);
+            if (input && input >= 0) {
+                stockAmount = input;
+                document.getElementById('stockInput').value = '';
+                updateDisplay('stock');
+            }
+        }
+
+        function updateWeight() {
+            let input = parseFloat(document.getElementById('weightInput').value);
+            if (input && input >= 0) {
+                weightAmount = input;
+                document.getElementById('weightInput').value = '';
+                updateDisplay('weight');
+            }
+        }
+
+        function updateDay() {
+            let input = parseInt(document.getElementById('dayInput').value);
+            if (input && input >= 1) {
+                currentDay = input;
+                document.getElementById('dayInput').value = '';
+                updateDisplay('day');
+            }
+        }
+
+        // JOIN FORM
+        document.getElementById('joinForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('nameInput').value;
+            const phone = document.getElementById('phoneInput').value;
+            const email = document.getElementById('emailInput').value;
+            
+            // Here you would normally send to your backend/Google Sheet
+            console.log('JOINED:', { name, phone, email });
+            
+            // Show success
+            document.getElementById('successMsg').style.display = 'block';
+            document.getElementById('joinForm').style.display = 'none';
+            
+            // Reset after 5 seconds
+            setTimeout(() => {
+                document.getElementById('successMsg').style.display = 'none';
+                document.getElementById('joinForm').style.display = 'flex';
+                document.getElementById('joinForm').reset();
+            }, 5000);
+        });
+
+        // Enter key support
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                if (document.activeElement.id === 'stockInput') updateStock();
+                if (document.activeElement.id === 'weightInput') updateWeight();
+                if (document.activeElement.id === 'dayInput') updateDay();
+            }
+        });
+
+        // Initialize
+        createParticles();
+        updateDisplay();
+    </script>
+</body>
+</html>
